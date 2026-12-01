@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf2;--panel:#fff;--ink:#14181f;--mut:#5d6877;--line:#d5dbe3;--ac:#2b59ff;--acs:#ffd23f;--on:#fff}
+body.sports{--ac:#0f7b4a;--acs:#ff8a2a}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;max-width:780px;margin-inline:auto}
+h1{font:700 34px/1 "Barlow Condensed",Impact,sans-serif;margin:4px 0 14px}
+.seg{display:flex;background:var(--panel);border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.seg button{flex:1;padding:12px;font:600 17px Barlow,sans-serif;border:0;background:none;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--acs)}
+.scan{display:block;width:100%;padding:18px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:700 24px "Barlow Condensed",sans-serif;text-align:center;cursor:pointer;margin-bottom:10px}
+.row{display:flex;gap:8px}
+input[type=text],input[type=password]{flex:1;min-width:0;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:var(--panel);color:var(--ink)}
+.go{padding:12px 18px;border:0;border-radius:10px;background:var(--ink);color:var(--on);font:600 16px Barlow,sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acs);outline-offset:2px}
+#st{color:var(--mut);min-height:24px;margin:8px 2px}
+.grid{display:grid;gap:12px}
+.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card img{width:96px;height:134px;object-fit:contain;border-radius:6px;background:var(--bg);flex:none}
+.info{flex:1;min-width:0}
+.info h3{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.sub{color:var(--mut);font-size:14px;margin-bottom:6px}
+.pr{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px dashed var(--line);font-size:15px}
+.pr b{font:700 20px/1 "Barlow Condensed",sans-serif}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lk a,.lk button{padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);background:var(--panel);text-decoration:none;font:600 14px Barlow,sans-serif;cursor:pointer}
+.lk a.hot{background:var(--acs)}
+.msg{background:var(--panel);border-left:6px solid var(--acs);padding:12px;border-radius:8px}
+details{margin-top:18px;color:var(--mut)}
+summary{cursor:pointer}
+details .row{margin-top:8px}
+</style>
+</head>
+<body>
+<h1>Card Scanner</h1>
+<div class="seg" role="group" aria-label="Card type">
+  <button id="m-pokemon" class="on">Pokémon</button>
+  <button id="m-sports">Sports</button>
+</div>
+<button class="scan" id="scanBtn">Scan a card</button>
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+<div class="row">
+  <input type="text" id="q" placeholder="Or type it: Charizard 4/102" aria-label="Card search">
+  <button class="go" id="go">Search</button>
+</div>
+<div id="st" role="status"></div>
+<div id="out" class="grid"></div>
+<details>
+  <summary>Settings: graded prices</summary>
+  <p>Graded prices (PSA 10, Grade 9 and so on) and sports prices come from PriceCharting. Paste your API token to turn them on. It is saved only on this device.</p>
+  <div class="row"><input type="password" id="tok" placeholder="PriceCharting token" aria-label="PriceCharting token"><button class="go" id="saveTok">Save</button></div>
+</details>
+
+<script>
+const $=s=>document.querySelector(s), mem={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>n==null?'n/a':'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const status=t=>$('#st').textContent=t;
+let mode=store.get('cs_mode')==='sports'?'sports':'pokemon';
+
+function setMode(m){
+  mode=m;store.set('cs_mode',m);
+  document.body.classList.toggle('sports',m==='sports');
+  $('#m-pokemon').classList.toggle('on',m==='pokemon');
+  $('#m-sports').classList.toggle('on',m==='sports');
+  $('#q').placeholder=m==='pokemon'?'Or type it: Charizard 4/102':'Or type it: 2018 Prizm Luka Doncic 280';
+  $('#out').innerHTML='';status('');
+}
+$('#m-pokemon').onclick=()=>setMode('pokemon');
+$('#m-sports').onclick=()=>setMode('sports');
+$('#tok').value=store.get('cs_tok')||'';
+$('#saveTok').onclick=()=>{store.set('cs_tok',$('#tok').value.trim());status('Token saved.')};
+
+/* ---------- links ---------- */
+const eb=(q,extra)=>'https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent((q+' '+(extra||'')).trim())+'&LH_Sold=1&LH_Complete=1';
+function links(q,tcg){
+  return '<div class="lk">'+
+   '<a class="hot" href="'+eb(q)+'" target="_blank" rel="noopener">eBay sold</a>'+
+   '<a href="'+eb(q,'PSA 10')+'" target="_blank" rel="noopener">PSA 10 sold</a>'+
+   '<a href="'+eb(q,'PSA 9')+'" target="_blank" rel="noopener">PSA 9 sold</a>'+
+   '<a href="'+eb(q,'BGS 9.5')+'" target="_blank" rel="noopener">BGS 9.5 sold</a>'+
+   '<a href="https://www.pricecharting.com/search-products?type=prices&q='+encodeURIComponent(q)+'" target="_blank" rel="noopener">PriceCharting</a>'+
+   (tcg?'<a href="'+esc(tcg)+'" target="_blank" rel="noopener">TCGplayer</a>':'')+
+   '</div>';
+}
+
+/* ---------- PriceCharting (graded) ---------- */
+const GRADES=[['Ungraded','loose-price'],['Grade 7','cib-price'],['Grade 8','new-price'],['Grade 9','graded-price'],['Grade 9.5','box-only-price'],['PSA 10','manual-only-price']];
+async function pc(q){
+  const t=store.get('cs_tok');
+  if(!t) throw new Error('Add your PriceCharting token in Settings to see graded prices.');
+  const r=await fetch('https://www.pricecharting.com/api/products?t='+encodeURIComponent(t)+'&q='+encodeURIComponent(q));
+  if(!r.ok) throw new Error('PriceCharting returned an error ('+r.status+'). Check your token.');
+  const j=await r.json();
+  return j.products||[];
+}
+function gradeRows(p){
+  return GRADES.map(([l,k])=>p[k]!=null?'<div class="pr"><span>'+l+'</span><b>'+usd(p[k]/100)+'</b></div>':'').join('');
+}
+async function showGrades(btn){
+  const box=btn.closest('.info').querySelector('.g');
+  box.innerHTML='<div class="sub">Loading graded prices...</div>';
+  try{
+    const list=await pc(btn.dataset.q);
+    box.innerHTML=list.length?'<div class="sub">'+esc(list[0]['product-name'])+' · '+esc(list[0]['console-name']||'')+'</div>'+gradeRows(list[0]):'<div class="sub">No graded match found. Try the sold links.</div>';
+  }catch(e){
+    box.innerHTML='<div class="sub">'+esc(e.message.includes('Failed to fetch')?'PriceCharting blocked the request from this page. Use the sold links for now.':e.message)+'</div>';
+  }
+}
+
+/* ---------- Pokémon ---------- */
+async function searchPokemon(text){
+  const num=(text.match(/(\d{1,3})\s*\/\s*\d{1,3}/)||[])[1];
+  const words=text.replace(/\d{1,3}\s*\/\s*\d{1,3}/g,' ').replace(/[^A-Za-z0-9\u00e9' -]/g,' ').split(/\s+/).filter(w=>w.length>1&&!/^'/.test(w));
+  const name=words.map(w=>'name:'+w+'*').join(' ');
+  async function run(q){
+    const r=await fetch('https://api.pokemontcg.io/v2/cards?pageSize=12&q='+encodeURIComponent(q));
+    if(!r.ok) throw new Error('Pokémon price service error ('+r.status+'). Try again in a moment.');
+    return (await r.json()).data||[];
+  }
+  let list=await run(name+(num?' number:'+num:''));
+  if(!list.length&&num) list=await run(name);
+  if(!list.length){status('No Pokémon cards found. Check the spelling or try just the name.');return}
+  status(list.length+' match'+(list.length>1?'es':'')+'. Prices are TCGplayer market prices in USD.');
+  $('#out').innerHTML=list.map(c=>{
+    const tp=(c.tcgplayer&&c.tcgplayer.prices)||{};
+    const rows=Object.keys(tp).map(k=>'<div class="pr"><span>'+esc(k.replace(/([A-Z])/g,' $1').toLowerCase())+(tp[k].low!=null?' (low '+usd(tp[k].low)+')':'')+'</span><b>'+usd(tp[k].market??tp[k].mid)+'</b></div>').join('');
+    const cm=c.cardmarket&&c.cardmarket.prices&&c.cardmarket.prices.trendPrice;
+    const q=c.name+' '+c.number+' '+c.set.name;
+    return '<div class="card"><img src="'+esc(c.images.small)+'" alt="'+esc(c.name)+'" loading="lazy"><div class="info">'+
+      '<h3>'+esc(c.name)+'</h3><div class="sub">'+esc(c.set.name)+' · #'+esc(c.number)+'/'+esc(c.set.printedTotal)+(c.rarity?' · '+esc(c.rarity):'')+'</div>'+
+      (rows||'<div class="sub">No TCGplayer price listed.</div>')+
+      (cm!=null?'<div class="pr"><span>Cardmarket trend (EUR)</span><b>€'+Number(cm).toFixed(2)+'</b></div>':'')+
+      '<div class="g"></div>'+links(q,c.tcgplayer&&c.tcgplayer.url)+
+      '<div class="lk"><button data-q="'+esc(q)+'" class="gb">Graded prices</button></div></div></div>';
+  }).join('');
+}
+
+/* ---------- Sports ---------- */
+async function searchSports(text){
+  const hasTok=!!store.get('cs_tok');
+  let html='';
+  if(hasTok){
+    try{
+      const list=(await pc(text)).slice(0,8);
+      html=list.map(p=>'<div class="card"><div class="info"><h3>'+esc(p['product-name'])+'</h3><div class="sub">'+esc(p['console-name']||'')+'</div>'+gradeRows(p)+links(p['product-name']+' '+(p['console-name']||''))+'</div></div>').join('');
+      status(list.length?list.length+' match'+(list.length>1?'es':'')+' from PriceCharting.':'No PriceCharting match. Use the sold links below.');
+    }catch(e){
+      status(e.message.includes('Failed to fetch')?'PriceCharting blocked the request from this page. Use the sold links below.':e.message);
+    }
+  }else{
+    status('');
+    html='<div class="msg">Sports prices need a PriceCharting token (Settings, at the bottom). Until then, use these sold-price links.</div>';
+  }
+  if(!html.includes('class="card"')) html+='<div class="card"><div class="info"><h3>'+esc(text)+'</h3><div class="sub">Check recent sales</div>'+links(text)+'</div></div>';
+  $('#out').innerHTML=html;
+}
+
+/* ---------- search + scan ---------- */
+async function search(){
+  const text=$('#q').value.trim();
+  if(!text){status('Type a card name or scan one.');return}
+  $('#out').innerHTML='';status('Searching...');
+  try{ await (mode==='pokemon'?searchPokemon(text):searchSports(text)); }
+  catch(e){ status('Could not load prices: '+(e.message==='Failed to fetch'?'check your internet connection.':e.message)); }
+}
+$('#go').onclick=search;
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('#out').addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)showGrades(b)});
+
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load the scanner. Check your internet connection.'));document.head.appendChild(s)})}
+$('#scanBtn').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  status('Reading the card... this can take 10 to 20 seconds.');
+  try{
+    if(!window.Tesseract) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js');
+    const {data}=await Tesseract.recognize(f,'eng');
+    const lines=data.text.split('\n').map(l=>l.trim()).filter(l=>l.replace(/[^A-Za-z]/g,'').length>=3);
+    const num=(data.text.match(/\d{1,3}\s*\/\s*\d{1,3}/)||[''])[0].replace(/\s/g,'');
+    let guess;
+    if(mode==='pokemon'){
+      const l=lines.find(x=>!/^(basic|stage|hp|trainer|energy)/i.test(x))||lines[0]||'';
+      guess=(l.replace(/\bHP\b.*$/i,'').replace(/[^A-Za-z\u00e9' -]/g,' ').replace(/\s+/g,' ').trim()+' '+num).trim();
+    }else{
+      const yr=(data.text.match(/\b(19|20)\d{2}\b/)||[''])[0];
+      guess=(yr+' '+lines.slice(0,2).join(' ').replace(/[^A-Za-z0-9' -]/g,' ').replace(/\s+/g,' ').trim()).trim();
+    }
+    if(!guess){status('Could not read any text. Try a brighter, flatter photo or type the name.');return}
+    $('#q').value=guess;
+    search();
+    setTimeout(()=>{if($('#st').textContent.startsWith('Searching'))return;},0);
+  }catch(err){status(err.message)}
+  e.target.value='';
+};
+
+setMode(mode);
+</script>
+</body>
+</html>
