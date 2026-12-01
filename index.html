@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1621;--panel:#18212f;--line:#263246;--ink:#eef2f8;--mut:#93a0b4;--ac:#ffd23f;--ac2:#4c7dff;--ok:#46e08a;--onac:#101722}
+:root{--bg:#0f1621;--panel:#18212f;--line:#263246;--ink:#eef2f8;--mut:#93a0b4;--ac:#ffd23f;--ac2:#4c7dff;--ok:#46e08a;--bad:#ff6b6b;--onac:#101722}
 body.sports{--ac:#ff8a2a;--ac2:#19c3b1}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -26,16 +26,15 @@ button:active{transform:scale(.96)}
 .seg button.on{background:var(--ac);color:var(--onac)}
 .cam{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;background:#05080c;border-radius:22px;overflow:hidden}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame{--c:#fff;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:84%;aspect-ratio:63/88;border-radius:14px;box-shadow:0 0 0 999px rgba(5,8,12,.58);overflow:hidden;transition:--c .2s;
+.frame{--c:#fff;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:84%;aspect-ratio:63/88;border-radius:14px;box-shadow:0 0 0 999px rgba(5,8,12,.58);overflow:hidden;
 background:linear-gradient(var(--c),var(--c)) 0 0/30px 4px,linear-gradient(var(--c),var(--c)) 0 0/4px 30px,linear-gradient(var(--c),var(--c)) 100% 0/30px 4px,linear-gradient(var(--c),var(--c)) 100% 0/4px 30px,linear-gradient(var(--c),var(--c)) 0 100%/30px 4px,linear-gradient(var(--c),var(--c)) 0 100%/4px 30px,linear-gradient(var(--c),var(--c)) 100% 100%/30px 4px,linear-gradient(var(--c),var(--c)) 100% 100%/4px 30px;background-repeat:no-repeat}
-.frame.locked{--c:var(--ok)}
 .frame.live::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac);box-shadow:0 0 14px var(--ac);animation:sweep 2.2s ease-in-out infinite alternate}
 @keyframes sweep{to{top:calc(100% - 3px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.frame.live::after{top:50%}}
 .chip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(15,22,33,.88);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
 .chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mut)}
 .chip[data-s=read]::before{background:var(--ac)}
-.chip[data-s=ok]::before{background:var(--ok)}
+.torch{position:absolute;top:12px;right:12px;border:0;border-radius:999px;background:rgba(15,22,33,.8);color:var(--ink);padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer}
 #start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:16px;background:var(--ac);color:var(--onac);padding:16px 26px;font:700 26px "Barlow Condensed",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 #start span{font:400 14px Barlow,sans-serif}
 .row{display:flex;gap:8px;margin-top:12px}
@@ -52,6 +51,7 @@ select{flex:none;padding:8px 10px;font-size:14px}
 .hero img{width:112px;height:156px;object-fit:contain;flex:none;border-radius:8px}
 .hero h2,.name{font:700 28px/1.05 "Barlow Condensed",sans-serif;margin:0}
 .sub{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.sub a{color:var(--ac)}
 .tag{position:relative;display:inline-block;background:var(--ac);color:var(--onac);padding:6px 14px 6px 26px;border-radius:6px 14px 14px 6px}
 .tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--panel)}
 .tag small{display:block;font-size:12px;font-weight:600;line-height:1.1}
@@ -64,15 +64,18 @@ select{flex:none;padding:8px 10px;font-size:14px}
 .chips div{background:var(--bg);border:2px solid transparent;border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--mut)}
 .chips div.top{border-color:var(--ac)}
 .chips b{display:block;color:var(--ink);font:700 22px "Barlow Condensed",sans-serif}
+.chips small{display:block;font-size:11px}
 .lock{background:var(--bg);border-radius:14px;padding:14px;border-left:5px solid var(--ac)}
 .lock p{margin:4px 0 10px;color:var(--mut);font-size:14px}
+.warn{color:var(--ac);font-size:13px;margin-top:6px}
 .lk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .lk a,.lk button{padding:9px 13px;border:2px solid var(--line);border-radius:10px;color:var(--ink);background:none;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
 .lk a.hot,.lk button.pri{background:var(--ac2);border-color:var(--ac2);color:#fff}
-.acts{display:flex;gap:8px;margin-top:14px}
+.saved{margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(70,224,138,.14);color:var(--ok);font-weight:600;animation:rise .3s}
+.acts{display:flex;gap:8px;margin-top:12px}
 .acts button{flex:1;padding:14px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:700 20px "Barlow Condensed",sans-serif;cursor:pointer}
 .acts .pri{flex:2;background:var(--ok);border-color:var(--ok);color:var(--onac)}
-.acts+.res{margin-top:10px}
+.acts .del{border-color:var(--bad);color:var(--bad)}
 .alts{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .alts button{flex:none;border:2px solid var(--line);background:none;border-radius:10px;padding:4px;cursor:pointer;color:var(--mut);font-size:12px;width:76px}
 .alts button.on{border-color:var(--ac)}
@@ -101,8 +104,10 @@ nav button.on{color:var(--ac)}
 dialog{background:var(--panel);color:var(--ink);border:0;border-radius:20px;padding:20px;width:calc(100% - 32px);max-width:420px}
 dialog::backdrop{background:rgba(5,8,12,.7)}
 dialog h2{font:700 26px "Barlow Condensed",sans-serif;margin:0 0 6px}
-dialog p{color:var(--mut);font-size:14px}
+dialog p,dialog label{color:var(--mut);font-size:14px}
 dialog a{color:var(--ac)}
+details{margin-top:14px;color:var(--mut)}
+summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -113,6 +118,7 @@ dialog a{color:var(--ac)}
   <div class="cam" id="cam">
     <video id="vid" playsinline muted></video>
     <div class="frame" id="frame"></div>
+    <button class="torch" id="torch" hidden>Light</button>
     <div class="chip" id="chip" data-s="">Camera is off</div>
     <button id="start">Start scanning<span>Fit the whole card inside the frame</span></button>
   </div>
@@ -132,9 +138,13 @@ dialog a{color:var(--ac)}
 
 <dialog id="set">
   <h2>Settings</h2>
-  <p>Raw Pokémon prices are free (TCGplayer). Real graded prices (PSA 10, Grade 9 and so on) and sports prices come from PriceCharting, which needs an API token from a paid PriceCharting subscription. Paste it here. It stays on this device. <a href="https://www.pricecharting.com/api-documentation" target="_blank" rel="noopener">How to get one</a></p>
-  <div class="row"><input type="password" id="tok" placeholder="PriceCharting token" aria-label="PriceCharting token"></div>
-  <div class="row"><button class="go" id="saveTok">Save</button><button class="ghost" style="margin:0" id="closeSet">Close</button></div>
+  <p>Graded Pokémon prices come from Pokemon Price Tracker (real eBay sales). A free key gives 100 credits a day, and each graded lookup uses 2, so about 50 scans a day. The key stays on this device. <a href="https://www.pokemonpricetracker.com/api-keys" target="_blank" rel="noopener">Get a free key</a></p>
+  <div class="row"><input type="password" id="ppt" placeholder="Pokemon Price Tracker key" aria-label="Pokemon Price Tracker key"></div>
+  <details><summary>Optional: PriceCharting token (paid)</summary>
+    <p>If you have one, it adds sports prices and works as a backup for Pokémon graded prices.</p>
+    <div class="row"><input type="password" id="tok" placeholder="PriceCharting token" aria-label="PriceCharting token"></div>
+  </details>
+  <div class="row"><button class="go" id="saveSet">Save</button><button class="ghost" style="margin:0" id="closeSet">Close</button></div>
 </dialog>
 
 <script>
@@ -146,7 +156,7 @@ const status=t=>$('#st').textContent=t;
 const setChip=(t,s)=>{$('#chip').textContent=t;$('#chip').dataset.s=s||''};
 let toastT;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),1800)};
 let mode=store.get('cs_mode')==='sports'?'sports':'pokemon';
-let stream=null,run=false,looping=false,wasRun=false,tab='scan',W=null,N=null,lastId='',lastG='',cands=[],curItem=null;
+let stream=null,run=false,looping=false,tab='scan',W=null,N=null,lastId='',lastG='',cands=[],curItem=null,scanned=false,saved=false,camWanted=false,skips=0,torchOn=false;
 const cache={};
 let col=[];try{col=JSON.parse(store.get('cs_col')||'[]')}catch(e){}
 
@@ -157,37 +167,79 @@ function setMode(m){
   $('#out').innerHTML='';status('');lastId=lastG='';
 }
 $('#m-pokemon').onclick=()=>setMode('pokemon');$('#m-sports').onclick=()=>setMode('sports');
-$('#tok').value=store.get('cs_tok')||'';
-$('#saveTok').onclick=()=>{store.set('cs_tok',$('#tok').value.trim());$('#set').close();toast('Token saved')};
+$('#ppt').value=store.get('cs_ppt')||'';$('#tok').value=store.get('cs_tok')||'';
+$('#saveSet').onclick=()=>{store.set('cs_ppt',$('#ppt').value.trim());store.set('cs_tok',$('#tok').value.trim());$('#set').close();toast('Settings saved')};
 $('#closeSet').onclick=()=>$('#set').close();
 
-/* ---------- PriceCharting: raw + graded ---------- */
+/* ---------- graded price sources ---------- */
+const chips=(g,ns={})=>{
+  const e=Object.entries(g||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  return e.length?'<div class="chips">'+e.map(([k,v],i)=>`<div${i?'':' class="top"'}>${esc(k)}<b>${usd(v)}</b>${ns[k]?`<small>${ns[k]} sales</small>`:''}</div>`).join('')+'</div>':'<div class="sub">No graded sales on record.</div>';
+};
+/* PriceCharting (optional, paid) */
 const GRADES=[['PSA 10','manual-only-price'],['Grade 9.5','box-only-price'],['Grade 9','graded-price'],['Grade 8','new-price'],['Grade 7','cib-price']];
 async function pc(q){
-  const t=store.get('cs_tok');
-  if(!t) throw new Error('Add your PriceCharting token in Settings.');
+  const t=store.get('cs_tok');if(!t) throw new Error('Add your PriceCharting token in Settings.');
   const r=await fetch('https://www.pricecharting.com/api/products?t='+encodeURIComponent(t)+'&q='+encodeURIComponent(q));
   if(!r.ok) throw new Error('PriceCharting returned an error ('+r.status+'). Check your token.');
   return (await r.json()).products||[];
 }
-const netErr=e=>e.message.includes('Failed to fetch')?'PriceCharting blocked the request from this page. Use the sold links for now.':e.message;
+const netErr=e=>e.message.includes('Failed to fetch')?'A price service blocked the request from this page. Use the sold links for now.':e.message;
 const rawPC=p=>p['loose-price']!=null?p['loose-price']/100:null;
 function gradesOf(p){const o={};GRADES.forEach(([l,k])=>{if(p[k]!=null)o[l]=p[k]/100});return o}
-function gradeChips(p){
-  const h=GRADES.filter(g=>p[g[1]]!=null).map((g,i)=>'<div'+(i===0?' class="top"':'')+'>'+g[0]+'<b>'+usd(p[g[1]]/100)+'</b></div>').join('');
-  return h?'<div class="chips">'+h+'</div>':'<div class="sub">No graded sales on record for this card.</div>';
+const itemSport=p=>({id:'s:'+p.id,mode:'sports',name:p['product-name'],sub:p['console-name']||'',img:'',raw:rawPC(p),grades:gradesOf(p),q:p['product-name']+' '+(p['console-name']||''),src:'PriceCharting'});
+/* Pokemon Price Tracker (free key, real eBay sales) */
+const gl=k=>k.replace(/^([a-z]+)(\d+)(?:_(\d))?$/i,(m,g,n,d)=>g.toUpperCase()+' '+n+(d?'.'+d:''));
+async function ppt(c){
+  const gc=JSON.parse(store.get('cs_gc')||'{}'),hit=gc[c.id];
+  if(hit&&Date.now()-hit.t<432e5) return hit.v;
+  const r=await fetch('https://www.pokemonpricetracker.com/api/v2/cards?includeEbay=true&limit=1&search='+encodeURIComponent(c.name+' '+c.set.name+' '+c.number),{headers:{Authorization:'Bearer '+store.get('cs_ppt')}});
+  if(r.status===401) throw new Error('Pokemon Price Tracker rejected your key. Check it in Settings.');
+  if(r.status===429) throw new Error('Free daily limit reached for Pokemon Price Tracker. Graded prices come back tomorrow.');
+  if(!r.ok) throw new Error('Pokemon Price Tracker error ('+r.status+').');
+  const j=await r.json(),d=Array.isArray(j.data)?j.data[0]:j.data;
+  if(!d) return null;
+  const sg=(d.ebay&&d.ebay.salesByGrade)||{},grades={},ns={};
+  Object.keys(sg).forEach(k=>{if(sg[k]&&sg[k].averagePrice>0){grades[gl(k)]=sg[k].averagePrice;ns[gl(k)]=sg[k].count}});
+  const same=String(parseInt(d.cardNumber,10))===String(parseInt(c.number,10));
+  const v={grades,ns,label:(d.name||'')+' · '+(d.setName||'')+' #'+(d.cardNumber||''),src:'Pokemon Price Tracker, eBay sales',warn:same?'':'The card number differs from your scan. Check this is the right print.'};
+  if(Object.keys(grades).length){gc[c.id]={t:Date.now(),v};store.set('cs_gc',JSON.stringify(gc))}
+  return v;
 }
-const lockCard=()=>'<div class="lock"><b>Graded prices are locked</b><p>Real PSA and grade 9 or 9.5 prices need a PriceCharting API token. Until then, use the eBay sold links below.</p><div class="lk"><button class="pri" data-act="settings">Add token</button></div></div>';
-async function autoGrades(q,id){
+async function gradedFor(c){
+  let err='';
+  if(store.get('cs_ppt')){
+    try{const g=await ppt(c);if(g&&Object.keys(g.grades).length) return g;err='No graded sales found for this card yet.'}catch(e){err=netErr(e)}
+  }
+  if(store.get('cs_tok')){
+    try{const l=await pc(pokeQ(c));if(l[0]&&Object.keys(gradesOf(l[0])).length) return{grades:gradesOf(l[0]),ns:{},label:l[0]['product-name']+' · '+(l[0]['console-name']||''),src:'PriceCharting'}}catch(e){err=err||netErr(e)}
+  }
+  throw new Error(err||'No graded prices found for this card.');
+}
+const lockCard=()=>'<div class="lock"><b>Graded prices are locked</b><p>Add a free Pokemon Price Tracker key to see real PSA and other graded prices. It takes about a minute.</p><div class="lk"><button class="pri" data-act="settings">Add key</button></div></div>';
+async function autoGrades(c,id){
   const box=$('#out .g');if(!box) return;
-  if(!store.get('cs_tok')){box.innerHTML=lockCard();return}
+  if(!store.get('cs_ppt')&&!store.get('cs_tok')){box.innerHTML=lockCard();return}
   box.innerHTML='<div class="sub pulse">Loading graded prices...</div>';
   try{
-    const l=await pc(q);if(!curItem||curItem.id!==id) return;
-    if(!l.length){box.innerHTML='<div class="sub">No graded match found. Try the sold links.</div>';return}
-    curItem.grades=gradesOf(l[0]);
-    box.innerHTML='<div class="sub">'+esc(l[0]['product-name'])+' · '+esc(l[0]['console-name']||'')+'</div>'+gradeChips(l[0]);
-  }catch(e){if(curItem&&curItem.id===id) box.innerHTML='<div class="sub">'+esc(netErr(e))+'</div>'}
+    const g=await gradedFor(c);if(!curItem||curItem.id!==id) return;
+    curItem.grades=g.grades;const f=col.find(x=>x.id===id);if(f){Object.assign(f.grades,g.grades);save()}
+    box.innerHTML='<div class="sub">'+esc(g.label)+' · '+esc(g.src)+'</div>'+chips(g.grades,g.ns)+(g.warn?'<div class="warn">'+esc(g.warn)+'</div>':'');
+  }catch(e){if(curItem&&curItem.id===id) box.innerHTML='<div class="sub">'+esc(e.message)+'</div>'}
+}
+/* CardVolume (free, no key) for sports */
+async function cv(q){
+  const r=await fetch('https://cardvolume.com/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_card',arguments:{query:q}}})});
+  if(!r.ok) throw new Error('CardVolume returned an error ('+r.status+').');
+  const body=await r.text();let j=null;
+  try{j=JSON.parse(body)}catch(e){body.split('\n').forEach(l=>{if(l.startsWith('data:')){try{j=JSON.parse(l.slice(5))}catch(_){}}})}
+  const txt=j&&j.result&&(j.result.content||[]).map(c=>c.text||'').join('\n').trim();
+  if(!txt||j.result.isError) return null;
+  const grades={},re=/\b(PSA|BGS|CGC|SGC|TAG)\s*(\d{1,2}(?:\.\d)?)\b[^$\n|]{0,80}\$\s*([\d,]+(?:\.\d{1,2})?)/gi;let m;
+  while((m=re.exec(txt))){const k=m[1].toUpperCase()+' '+m[2];if(!(k in grades)) grades[k]=parseFloat(m[3].replace(/,/g,''))}
+  const rw=txt.match(/\b(?:raw|ungraded)\b[^$\n]{0,60}\$\s*([\d,]+(?:\.\d{1,2})?)/i);
+  const title=(txt.split('\n').find(l=>l.trim())||q).replace(/^[#*\s]+|[*\s]+$/g,'').slice(0,90);
+  return{id:'s:'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-'),mode:'sports',name:title,sub:'',img:'',raw:rw?parseFloat(rw[1].replace(/,/g,'')):null,grades,q,src:'CardVolume',url:(txt.match(/https?:\/\/(?:www\.)?cardvolume\.com[^\s)"'<>]*/)||[''])[0],text:txt.slice(0,900)};
 }
 const eb=(q,x)=>'https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent((q+' '+(x||'')).trim())+'&LH_Sold=1&LH_Complete=1';
 function links(q,tcg){
@@ -196,7 +248,7 @@ function links(q,tcg){
    a('https://www.pricecharting.com/search-products?type=prices&q='+encodeURIComponent(q),'PriceCharting')+(tcg?a(esc(tcg),'TCGplayer'):'')+'</div>';
 }
 
-/* ---------- Pokémon matching ---------- */
+/* ---------- Pokémon matching (raw prices) ---------- */
 const STOP=new Set(['basic','stage','pokemon','evolves','from','trainer','energy','item','supporter','the','and','with','put','into']);
 const words=t=>(String(t).toLowerCase().match(/[a-z\u00e9'-]{3,}/g)||[]).map(w=>w.replace(/^['-]+|['-]+$/g,'')).filter(w=>w.length>=3&&!STOP.has(w));
 async function api(q){
@@ -206,8 +258,7 @@ async function api(q){
   return cache[q]=(await r.json()).data||[];
 }
 async function matchPokemon(nameText,num,total){
-  const tw=new Set(words(nameText));
-  const ws=[...tw].sort((a,b)=>b.length-a.length).slice(0,3);
+  const tw=new Set(words(nameText)),ws=[...tw].sort((a,b)=>b.length-a.length).slice(0,3);
   if(!ws.length) return null;
   let all=(await Promise.all(ws.map(w=>api('name:'+w+'*'+(num?' number:'+num:''))))).flat();
   if(!all.length&&num) all=(await Promise.all(ws.map(w=>api('name:'+w+'*')))).flat();
@@ -224,19 +275,16 @@ async function matchPokemon(nameText,num,total){
 }
 const parseNum=t=>{const m=String(t).match(/(\d{1,3})\s*\/\s*(\d{1,3})/);return m?[String(parseInt(m[1],10)),parseInt(m[2],10)]:['',0]};
 const pretty=k=>k.replace(/([A-Z])/g,' $1').toLowerCase();
-const mainKey=c=>Object.keys((c.tcgplayer&&c.tcgplayer.prices)||{})[0];
-const rawPoke=c=>{const k=mainKey(c);if(!k) return null;const p=c.tcgplayer.prices[k];return p.market??p.mid??null};
+const rawPoke=c=>{const tp=(c.tcgplayer&&c.tcgplayer.prices)||{},k=Object.keys(tp)[0];return k?(tp[k].market??tp[k].mid??null):null};
 const pokeQ=c=>c.name+' '+c.set.name+' '+c.number;
 const itemPoke=c=>({id:'p:'+c.id,pid:c.id,mode:'pokemon',name:c.name,sub:c.set.name+' · #'+c.number,img:c.images.small,raw:rawPoke(c),grades:{},q:pokeQ(c)});
-const itemSport=p=>({id:'s:'+p.id,mode:'sports',name:p['product-name'],sub:p['console-name']||'',img:'',raw:rawPC(p),grades:gradesOf(p),q:p['product-name']+' '+(p['console-name']||'')});
 
 /* ---------- results ---------- */
-const skip='<div class="acts"><button class="pri" data-act="next">Scan next card</button></div>';
+const topBar=()=>(saved?'<div class="saved">✓ Saved to collection</div>':'')+(scanned&&saved?'<div class="acts"><button class="pri" data-act="next">Scan next card</button><button class="del" data-act="delscan">Delete</button></div>':'<div class="acts">'+(mode==='pokemon'&&curItem?'<button class="pri" data-act="add">Add to collection</button>':'')+'<button'+(mode==='pokemon'&&curItem?'':' class="pri"')+' data-act="next">Scan a card</button></div>');
 function showPoke(i){
   const c=cands[i],tp=(c.tcgplayer&&c.tcgplayer.prices)||{},keys=Object.keys(tp),mk=k=>tp[k].market??tp[k].mid;
   curItem=itemPoke(c);const cm=c.cardmarket&&c.cardmarket.prices&&c.cardmarket.prices.trendPrice;
-  const acts=stream?'<div class="acts"><button class="pri" data-act="addnext">Add &amp; scan next</button><button data-act="next">Skip</button></div>':'<div class="acts"><button class="pri" data-act="add">Add to collection</button></div>';
-  $('#out').innerHTML=acts+`<section class="res"><div class="hero"><img src="${esc(c.images.small)}" alt="${esc(c.name)}"><div><h2>${esc(c.name)}</h2>
+  $('#out').innerHTML=topBar()+`<section class="res"><div class="hero"><img src="${esc(c.images.small)}" alt="${esc(c.name)}"><div><h2>${esc(c.name)}</h2>
    <div class="sub">${esc(c.set.name)} · #${esc(c.number)}/${esc(c.set.printedTotal)}${c.rarity?' · '+esc(c.rarity):''}</div>
    ${keys.length?`<div class="tag"><small>Raw (ungraded) · ${esc(pretty(keys[0]))}</small><b>${usd(mk(keys[0]))}</b></div>`:'<div class="sub">No raw price listed on TCGplayer.</div>'}</div></div>
    <h3>Graded prices</h3><div class="g"></div>
@@ -244,35 +292,37 @@ function showPoke(i){
    ${cm!=null?`<div class="pr"><span>Cardmarket trend</span><b>€${Number(cm).toFixed(2)}</b></div>`:''}
    <h3>Sold on eBay</h3>${links(curItem.q,c.tcgplayer&&c.tcgplayer.url)}
    ${cands.length>1?'<h3>Not it? Other matches</h3><div class="alts">'+cands.map((x,j)=>`<button data-act="alt" data-i="${j}"${j===i?' class="on"':''}><img src="${esc(x.images.small)}" alt="">${esc(x.set.name)}</button>`).join('')+'</div>':''}</section>`;
-  autoGrades(curItem.q,curItem.id);
+  autoGrades(c,curItem.id);
 }
 function showSports(list,text){
-  cands=list||[];
-  let h=stream?skip:'';
-  if(cands.length) h+=cands.map((p,i)=>{const r=rawPC(p);return `<section class="res"><div class="name">${esc(p['product-name'])}</div><div class="sub">${esc(p['console-name']||'')}</div>
-    ${r!=null?`<div class="tag"><small>Raw (ungraded)</small><b>${usd(r)}</b></div>`:''}<h3>Graded prices</h3>${gradeChips(p)}
-    <h3>Sold on eBay</h3>${links(p['product-name']+' '+(p['console-name']||''))}<div class="acts"><button class="pri" data-act="addsp" data-i="${i}">Add to collection</button></div></section>`}).join('');
-  else h+=`<section class="res"><div class="name">${esc(text)}</div><div class="sub">Check recent sales</div>${store.get('cs_tok')?'':lockCard()}<h3>Sold on eBay</h3>${links(text)}</section>`;
+  cands=list;
+  let h=topBar();
+  h+=list.length?list.map((p,i)=>`<section class="res"><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.sub)}${p.sub?' · ':''}Source: ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a>`:esc(p.src)}</div>
+    ${p.raw!=null?`<div class="tag"><small>Raw (ungraded)</small><b>${usd(p.raw)}</b></div>`:''}<h3>Graded prices</h3>${chips(p.grades)}
+    ${p.text&&!Object.keys(p.grades).length&&p.raw==null?`<details open><summary>What CardVolume returned</summary><p class="sub" style="white-space:pre-wrap">${esc(p.text)}</p></details>`:''}
+    <h3>Sold on eBay</h3>${links(p.q)}${i===0&&saved?'':`<div class="acts"><button class="pri" data-act="addsp" data-i="${i}">Add to collection</button></div>`}</section>`).join(''):
+   `<section class="res"><div class="name">${esc(text)}</div><div class="sub">No price data found. Check recent sales instead.</div><h3>Sold on eBay</h3>${links(text)}</section>`;
   $('#out').innerHTML=h;
 }
 async function searchSports(text){
-  let list=null;
-  if(store.get('cs_tok')){
-    try{list=(await pc(text)).slice(0,6);status(list.length?list.length+' match'+(list.length>1?'es':'')+' from PriceCharting.':'No PriceCharting match. Use the sold links.')}
-    catch(e){status(netErr(e))}
-  }else status('');
+  let list=[],err='';
+  if(store.get('cs_tok')){try{list=(await pc(text)).slice(0,6).map(itemSport)}catch(e){err=netErr(e)}}
+  if(!list.length){try{const r=await cv(text);if(r) list=[r]}catch(e){err=err||netErr(e)}}
+  status(list.length?'':(err||'No price match found. Use the sold links.'));
+  saved=false;curItem=null;
+  if(scanned&&list.length){curItem=list[0];addItem(curItem,true);saved=true}
   showSports(list,text);
 }
 async function searchPokemon(text){
   const [num,total]=parseNum(text);
   const s=await matchPokemon(text.replace(/\d{1,3}\s*\/\s*\d{1,3}/,' '),num,total);
-  if(!s||!s.length){status('No Pokémon cards found. Check the spelling or try just the name.');$('#out').innerHTML=stream?skip:'';return}
+  if(!s||!s.length){status('No Pokémon cards found. Check the spelling or try just the name.');curItem=null;$('#out').innerHTML=topBar();return}
   cands=s.slice(0,10).map(x=>x[1]);status('');showPoke(0);
 }
 async function search(){
   const t=$('#q').value.trim();
   if(!t){status('Type a card name or scan one.');return}
-  run=false;wasRun=false;$('#frame').classList.remove('live');status('Searching...');
+  stopCam();$('#cam').hidden=true;scanned=false;saved=false;status('Searching...');
   try{await(mode==='pokemon'?searchPokemon(t):searchSports(t))}
   catch(e){status('Could not load prices: '+(e.message==='Failed to fetch'?'check your internet connection.':e.message))}
 }
@@ -282,14 +332,15 @@ $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 /* ---------- collection ---------- */
 const unit=x=>x.custom!=null?x.custom:(x.grade!=='Raw'&&x.grades[x.grade]!=null?x.grades[x.grade]:(x.raw||0));
 function save(){store.set('cs_col',JSON.stringify(col));const n=col.reduce((s,x)=>s+x.qty,0);$('#badge').hidden=!n;$('#badge').textContent=n}
-function addItem(it){
-  const f=col.find(x=>x.id===it.id);
-  if(f){f.qty++;if(it.raw!=null)f.raw=it.raw;Object.assign(f.grades,it.grades);toast('Added again · now ×'+f.qty)}
-  else{col.unshift({...it,grade:'Raw',custom:null,qty:1});toast('Added to collection')}
-  save();
+function addItem(it,quiet){
+  const{text,url,src,...r}=it,f=col.find(x=>x.id===r.id);
+  if(f){f.qty++;if(r.raw!=null)f.raw=r.raw;Object.assign(f.grades,r.grades)}
+  else col.unshift({...r,grade:'Raw',custom:null,qty:1});
+  save();toast(quiet?'Saved to collection':(f?'Added again · now ×'+f.qty:'Added to collection'));
 }
+function removeOne(id){const f=col.find(x=>x.id===id);if(!f) return;if(f.qty>1)f.qty--;else col=col.filter(x=>x!==f);save()}
 function renderCol(){
-  if(!col.length){$('#colbody').innerHTML='<div class="empty"><h2>No cards yet</h2><p>Scan a card and tap Add to collection. Your cards and their total value show up here.</p></div>';return}
+  if(!col.length){$('#colbody').innerHTML='<div class="empty"><h2>No cards yet</h2><p>Scan a card and it is saved here automatically, with the total value of your collection.</p></div>';return}
   const n=col.reduce((s,x)=>s+x.qty,0),tot=col.reduce((s,x)=>s+unit(x)*x.qty,0);
   $('#colbody').innerHTML=`<div class="total"><div class="tag big"><small>Collection value</small><b>${usd(tot)}</b></div><div class="sub">${n} card${n>1?'s':''} · ${col.length} unique</div>
    <div class="lk"><button data-act="refresh" id="refbtn">Refresh prices</button><button data-act="export">Export backup</button><button data-act="clear">Clear all</button></div></div>`+
@@ -313,8 +364,8 @@ function showTab(t){
   $('#v-scan').hidden=t!=='scan';$('#v-col').hidden=t!=='col';
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   window.scrollTo(0,0);
-  if(t==='col'){wasRun=run;run=false;$('#frame').classList.remove('live');renderCol()}
-  else if(wasRun&&stream){$('#frame').classList.add('live');run=true;loop()}
+  if(t==='col'){camWanted=!!stream;stopCam();renderCol()}
+  else if(camWanted){camWanted=false;startCam()}
 }
 
 document.addEventListener('click',e=>{
@@ -322,11 +373,11 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b) return;
   const a=b.dataset.act,row=b.closest('.it'),x=row&&col.find(i=>i.id===row.dataset.id);
   if(a==='settings') $('#set').showModal();
-  else if(a==='add'){addItem(curItem);b.textContent='Added ✓'}
-  else if(a==='addnext'){addItem(curItem);resume()}
-  else if(a==='addsp'){addItem(itemSport(cands[+b.dataset.i]));b.textContent='Added ✓'}
-  else if(a==='next') resume();
-  else if(a==='alt') showPoke(+b.dataset.i);
+  else if(a==='add'){addItem(curItem);saved=true;b.textContent='Added ✓'}
+  else if(a==='addsp'){addItem(cands[+b.dataset.i]);b.textContent='Added ✓'}
+  else if(a==='next') startCam();
+  else if(a==='delscan'){if(curItem) removeOne(curItem.id);saved=false;toast('Deleted');startCam()}
+  else if(a==='alt'){if(saved&&curItem) removeOne(curItem.id);showPoke(+b.dataset.i);if(saved) addItem(curItem,true)}
   else if(a==='inc'){x.qty++;save();renderCol()}
   else if(a==='dec'){if(x.qty>1)x.qty--;save();renderCol()}
   else if(a==='del'){col=col.filter(i=>i!==x);save();renderCol()}
@@ -345,7 +396,7 @@ document.addEventListener('change',e=>{
   const x=col.find(i=>i.id===s.closest('.it').dataset.id);x.grade=s.value;x.custom=null;save();renderCol();
 });
 
-/* ---------- live scanning ---------- */
+/* ---------- camera + live scanning ---------- */
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load the scanner. Check your internet connection.'));document.head.appendChild(s)});
 async function initOCR(){
   if(W) return;
@@ -354,6 +405,36 @@ async function initOCR(){
   N=await Tesseract.createWorker('eng');
   await N.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789/'});
 }
+async function tuneCam(){
+  const tr=stream.getVideoTracks()[0],caps=(tr.getCapabilities&&tr.getCapabilities())||{},adv={};
+  ['focusMode','exposureMode','whiteBalanceMode'].forEach(k=>{if(caps[k]&&caps[k].includes('continuous')) adv[k]='continuous'});
+  if(Object.keys(adv).length){try{await tr.applyConstraints({advanced:[adv]})}catch(e){}}
+  $('#torch').hidden=!caps.torch;
+}
+$('#torch').onclick=async()=>{
+  const tr=stream&&stream.getVideoTracks()[0];if(!tr) return;torchOn=!torchOn;
+  try{await tr.applyConstraints({advanced:[{torch:torchOn}]})}catch(e){torchOn=false}
+  $('#torch').textContent=torchOn?'Light on':'Light';
+};
+function stopCam(){
+  run=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+  vid.srcObject=null;torchOn=false;$('#torch').hidden=true;$('#torch').textContent='Light';
+  $('#frame').classList.remove('live');$('#start').hidden=false;setChip('Camera is off','');
+}
+async function startCam(){
+  stopCam();$('#out').innerHTML='';status('');scanned=false;saved=false;curItem=null;lastId=lastG='';skips=0;
+  $('#cam').hidden=false;$('#start').hidden=true;setChip('Starting camera...','');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    vid.srcObject=stream;await vid.play();await tuneCam();
+    setChip('Loading scanner...','');await initOCR();
+    $('#frame').classList.add('live');run=true;loop();
+  }catch(e){
+    stopCam();
+    status(e.name==='NotAllowedError'?'Camera access is blocked. Allow it in your browser settings, or upload a photo.':e.message.includes('scanner')?e.message:'Could not start the camera. Open this page over https, or upload a photo.');
+  }
+}
+$('#start').onclick=startCam;
 function guideRect(){
   const c=$('#cam').getBoundingClientRect(),f=$('#frame').getBoundingClientRect();
   const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(c.width/vw,c.height/vh);
@@ -369,27 +450,41 @@ function region(src,r,y0,y1,outW){
   for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(.299*p[i]+.587*p[i+1]+.114*p[i+2]-128)*1.6+128));p[i]=p[i+1]=p[i+2]=g}
   x.putImageData(d,0,0);return c;
 }
+function blurry(c){
+  const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let s=0,n=0;
+  for(let i=4;i<d.length;i+=16){s+=Math.abs(d[i]-d[i-4]);n++}
+  return s/n<6;
+}
 const overlap=(a,b)=>{const x=a.toLowerCase().split(/\s+/),y=new Set(b.toLowerCase().split(/\s+/));return x.filter(w=>y.has(w)).length/Math.max(x.length,y.size,1)};
 function lock(list,text){
-  run=false;wasRun=false;vid.pause&&vid.pause();$('#frame').classList.remove('live');$('#frame').classList.add('locked');
-  setChip('Matched','ok');if(navigator.vibrate)navigator.vibrate(60);
-  if(list){cands=list;status('');showPoke(0)}else{$('#q').value=text;searchSports(text)}
+  stopCam();$('#cam').hidden=true;scanned=true;saved=false;
+  if(navigator.vibrate) navigator.vibrate(60);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(list){cands=list;status('');saved=true;showPoke(0);addItem(curItem,true)}
+  else{$('#q').value=text;searchSports(text)}
 }
 async function cycle(src,rect,force){
   if(mode==='pokemon'){
     await W.setParameters({tessedit_pageseg_mode:'7'});
-    const a=(await W.recognize(region(src,rect,.02,.14,720))).data.text;
+    const nc=region(src,rect,.02,.14,720);
+    if(!force&&blurry(nc)&&++skips<4){setChip('Hold steady...','read');return false}
+    skips=0;
+    const a=(await W.recognize(nc)).data.text;
     const b=(await N.recognize(region(src,rect,.89,1,720))).data.text;
-    const [num,total]=parseNum(b);
-    const s=await matchPokemon(a,num,total);
-    if(!s||!s.length) return false;
+    if(!run&&!force) return false;
+    const[num,total]=parseNum(b),s=await matchPokemon(a,num,total);
+    if(!s||!s.length||(!run&&!force)) return false;
     const[sc,c]=s[0],ok=sc>=1.5||(sc>=1&&lastId===c.id)||force;
     lastId=c.id;
     if(ok){lock(s.slice(0,8).map(x=>x[1]));return true}
     return false;
   }
   await W.setParameters({tessedit_pageseg_mode:'6'});
-  const t=(await W.recognize(region(src,rect,0,1,900))).data.text;
+  const fc=region(src,rect,0,1,900);
+  if(!force&&blurry(fc)&&++skips<4){setChip('Hold steady...','read');return false}
+  skips=0;
+  const t=(await W.recognize(fc)).data.text;
+  if(!run&&!force) return false;
   const yr=(t.match(/\b(19|20)\d{2}\b/)||[''])[0];
   const ls=t.split('\n').map(l=>l.replace(/[^A-Za-z0-9' -]/g,' ').replace(/\s+/g,' ').trim()).filter(l=>(l.match(/[A-Za-z]/g)||[]).length>=6);
   const g=(yr+' '+ls.slice(0,2).join(' ')).trim();
@@ -401,32 +496,16 @@ async function cycle(src,rect,force){
 async function loop(){
   if(looping) return;looping=true;
   while(run){
-    try{setChip('Reading...','read');await cycle(vid,guideRect(),false);if(run)setChip('Looking for a card...','read')}
-    catch(e){console.error(e);if(run)setChip('Retrying...','')}
+    try{setChip('Reading...','read');await cycle(vid,guideRect(),false);if(run) setChip('Looking for a card...','read')}
+    catch(e){console.error(e);if(run) setChip('Retrying...','')}
     await new Promise(r=>setTimeout(r,200));
   }
   looping=false;
 }
-function resume(){
-  $('#out').innerHTML='';status('');lastId=lastG='';$('#frame').classList.remove('locked');$('#frame').classList.add('live');
-  vid.play();run=true;loop();
-}
-$('#start').onclick=async()=>{
-  $('#start').hidden=true;setChip('Starting camera...','');
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
-    vid.srcObject=stream;await vid.play();
-    setChip('Loading scanner...','');await initOCR();
-    $('#frame').classList.add('live');run=true;loop();
-  }catch(e){
-    $('#start').hidden=false;stream=null;setChip('Camera is off','');
-    status(e.name==='NotAllowedError'?'Camera access is blocked. Allow it in your browser settings, or upload a photo.':e.message.includes('scanner')?e.message:'Could not start the camera. Open this page over https, or upload a photo.');
-  }
-};
 const loadImg=f=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});
 $('#file').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;e.target.value='';
-  run=false;status('Reading the photo... this can take a few seconds.');
+  const f=e.target.files[0];if(!f) return;e.target.value='';
+  stopCam();status('Reading the photo... this can take a few seconds.');
   try{
     await initOCR();const img=await loadImg(f),w=img.naturalWidth,h=img.naturalHeight,cw=Math.min(w,h*63/88),ch=cw*88/63;
     const ok=await cycle(img,{x:(w-cw)/2,y:(h-ch)/2,w:cw,h:ch},true);
