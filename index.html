@@ -24,18 +24,26 @@ button:active{transform:scale(.96)}
 .seg{display:flex;background:var(--panel);border-radius:999px;padding:4px;margin-bottom:12px}
 .seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer}
 .seg button.on{background:var(--ac);color:var(--onac)}
-.cam{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;background:#05080c;border-radius:22px;overflow:hidden}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame{--c:#fff;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:84%;aspect-ratio:63/88;border-radius:14px;box-shadow:0 0 0 999px rgba(5,8,12,.58);overflow:hidden;
+.cam{position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;background:#05080c;border-radius:22px;overflow:hidden}
+video,#ov{position:absolute;inset:0;width:100%;height:100%}
+video{object-fit:cover}
+#ov{pointer-events:none}
+.frame{--c:#fff;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:80%;aspect-ratio:63/88;border-radius:14px;box-shadow:0 0 0 999px rgba(5,8,12,.4);overflow:hidden;opacity:.9;transition:opacity .3s;pointer-events:none;
 background:linear-gradient(var(--c),var(--c)) 0 0/30px 4px,linear-gradient(var(--c),var(--c)) 0 0/4px 30px,linear-gradient(var(--c),var(--c)) 100% 0/30px 4px,linear-gradient(var(--c),var(--c)) 100% 0/4px 30px,linear-gradient(var(--c),var(--c)) 0 100%/30px 4px,linear-gradient(var(--c),var(--c)) 0 100%/4px 30px,linear-gradient(var(--c),var(--c)) 100% 100%/30px 4px,linear-gradient(var(--c),var(--c)) 100% 100%/4px 30px;background-repeat:no-repeat}
+.frame.found{opacity:.25}
 .frame.live::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac);box-shadow:0 0 14px var(--ac);animation:sweep 2.2s ease-in-out infinite alternate}
 @keyframes sweep{to{top:calc(100% - 3px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.frame.live::after{top:50%}}
-.chip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(15,22,33,.88);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.ctl{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
+.ctl span{display:flex;gap:8px}
+.ctl button{border:0;border-radius:999px;background:rgba(15,22,33,.82);color:var(--ink);padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer}
+.meter{position:absolute;left:20%;right:20%;bottom:58px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+.chip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(15,22,33,.9);padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
 .chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mut)}
 .chip[data-s=read]::before{background:var(--ac)}
-.torch{position:absolute;top:12px;right:12px;border:0;border-radius:999px;background:rgba(15,22,33,.8);color:var(--ink);padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer}
-#start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:16px;background:var(--ac);color:var(--onac);padding:16px 26px;font:700 26px "Barlow Condensed",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.chip[data-s=ok]::before{background:var(--ok)}
+#start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:16px;background:var(--ac);color:var(--onac);padding:16px 26px;font:700 26px "Barlow Condensed",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;max-width:90%}
 #start span{font:400 14px Barlow,sans-serif}
 .row{display:flex;gap:8px;margin-top:12px}
 input[type=text],input[type=password],select{flex:1;min-width:0;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;background:var(--panel);color:var(--ink)}
@@ -48,14 +56,17 @@ select{flex:none;padding:8px 10px;font-size:14px}
 @keyframes pulse{from{opacity:.4}}
 .res{background:var(--panel);border-radius:20px;padding:16px;margin-top:14px;animation:rise .32s cubic-bezier(.2,.8,.2,1)}
 .hero{display:flex;gap:14px}
-.hero img{width:112px;height:156px;object-fit:contain;flex:none;border-radius:8px}
+.hero img{width:130px;height:182px;object-fit:contain;flex:none;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 .hero h2,.name{font:700 28px/1.05 "Barlow Condensed",sans-serif;margin:0}
 .sub{color:var(--mut);font-size:14px;margin:4px 0 10px}
 .sub a{color:var(--ac)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{position:relative;display:inline-block;background:var(--ac);color:var(--onac);padding:6px 14px 6px 26px;border-radius:6px 14px 14px 6px}
 .tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--panel)}
+.tag.alt{background:none;border:2px solid var(--ac);color:var(--ink);padding:4px 12px 4px 24px}
+.tag.alt::before{left:8px}
 .tag small{display:block;font-size:12px;font-weight:600;line-height:1.1}
-.tag b{font:700 36px/1 "Barlow Condensed",sans-serif}
+.tag b{font:700 34px/1 "Barlow Condensed",sans-serif}
 .tag.big b{font-size:52px}
 .res h3{font:600 17px Barlow,sans-serif;margin:18px 0 6px}
 .pr{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
@@ -118,9 +129,11 @@ summary{cursor:pointer}
   <div class="cam" id="cam">
     <video id="vid" playsinline muted></video>
     <div class="frame" id="frame"></div>
-    <button class="torch" id="torch" hidden>Light</button>
+    <canvas id="ov"></canvas>
+    <div class="ctl"><button id="stopb" hidden>Stop</button><span><button id="zoom" hidden>1×</button><button id="torch" hidden>Light</button></span></div>
+    <div class="meter"><i id="meterFill"></i></div>
     <div class="chip" id="chip" data-s="">Camera is off</div>
-    <button id="start">Start scanning<span>Fit the whole card inside the frame</span></button>
+    <button id="start">Start scanning<span>Lay the card flat in good light</span></button>
   </div>
   <div class="row"><input type="text" id="q" placeholder="Or type it: Charizard 4/102" aria-label="Card search"><button class="go" id="go">Search</button></div>
   <label class="ghost">Upload a photo instead<input type="file" id="file" accept="image/*" hidden></label>
@@ -148,15 +161,18 @@ summary{cursor:pointer}
 </dialog>
 
 <script>
-const $=s=>document.querySelector(s),mem={},vid=$('#vid');
+const $=s=>document.querySelector(s),mem={},vid=$('#vid'),ov=$('#ov');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=n=>n==null?'n/a':'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const status=t=>$('#st').textContent=t;
 const setChip=(t,s)=>{$('#chip').textContent=t;$('#chip').dataset.s=s||''};
+const setMeter=p=>{$('#meterFill').style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%'};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let toastT;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),1800)};
 let mode=store.get('cs_mode')==='sports'?'sports':'pokemon';
-let stream=null,run=false,looping=false,tab='scan',W=null,N=null,lastId='',lastG='',cands=[],curItem=null,scanned=false,saved=false,camWanted=false,skips=0,torchOn=false;
+let stream=null,run=false,looping=false,tab='scan',W=null,N=null,lastG='',cands=[],curItem=null,scanned=false,saved=false,camWanted=false;
+let skips=0,torchOn=false,zoomOn=false,zoomMax=1,box=null,steady=false,steadyN=0,noCard=0,unsteady=0,votes={},prog=0,locking=false,cycN=0;
 const cache={};
 let col=[];try{col=JSON.parse(store.get('cs_col')||'[]')}catch(e){}
 
@@ -164,7 +180,7 @@ function setMode(m){
   mode=m;store.set('cs_mode',m);document.body.classList.toggle('sports',m==='sports');
   $('#m-pokemon').classList.toggle('on',m==='pokemon');$('#m-sports').classList.toggle('on',m==='sports');
   $('#q').placeholder=m==='pokemon'?'Or type it: Charizard 4/102':'Or type it: 2018 Prizm Luka Doncic 280';
-  $('#out').innerHTML='';status('');lastId=lastG='';
+  $('#out').innerHTML='';status('');lastG='';votes={};
 }
 $('#m-pokemon').onclick=()=>setMode('pokemon');$('#m-sports').onclick=()=>setMode('sports');
 $('#ppt').value=store.get('cs_ppt')||'';$('#tok').value=store.get('cs_tok')||'';
@@ -176,7 +192,7 @@ const chips=(g,ns={})=>{
   const e=Object.entries(g||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,6);
   return e.length?'<div class="chips">'+e.map(([k,v],i)=>`<div${i?'':' class="top"'}>${esc(k)}<b>${usd(v)}</b>${ns[k]?`<small>${ns[k]} sales</small>`:''}</div>`).join('')+'</div>':'<div class="sub">No graded sales on record.</div>';
 };
-/* PriceCharting (optional, paid) */
+const topTag=g=>{const e=Object.entries(g||{}).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1])[0];return e?`<div class="tag alt"><small>Top graded · ${esc(e[0])}</small><b>${usd(e[1])}</b></div>`:''};
 const GRADES=[['PSA 10','manual-only-price'],['Grade 9.5','box-only-price'],['Grade 9','graded-price'],['Grade 8','new-price'],['Grade 7','cib-price']];
 async function pc(q){
   const t=store.get('cs_tok');if(!t) throw new Error('Add your PriceCharting token in Settings.');
@@ -188,7 +204,6 @@ const netErr=e=>e.message.includes('Failed to fetch')?'A price service blocked t
 const rawPC=p=>p['loose-price']!=null?p['loose-price']/100:null;
 function gradesOf(p){const o={};GRADES.forEach(([l,k])=>{if(p[k]!=null)o[l]=p[k]/100});return o}
 const itemSport=p=>({id:'s:'+p.id,mode:'sports',name:p['product-name'],sub:p['console-name']||'',img:'',raw:rawPC(p),grades:gradesOf(p),q:p['product-name']+' '+(p['console-name']||''),src:'PriceCharting'});
-/* Pokemon Price Tracker (free key, real eBay sales) */
 const gl=k=>k.replace(/^([a-z]+)(\d+)(?:_(\d))?$/i,(m,g,n,d)=>g.toUpperCase()+' '+n+(d?'.'+d:''));
 async function ppt(c){
   const gc=JSON.parse(store.get('cs_gc')||'{}'),hit=gc[c.id];
@@ -225,9 +240,9 @@ async function autoGrades(c,id){
     const g=await gradedFor(c);if(!curItem||curItem.id!==id) return;
     curItem.grades=g.grades;const f=col.find(x=>x.id===id);if(f){Object.assign(f.grades,g.grades);save()}
     box.innerHTML='<div class="sub">'+esc(g.label)+' · '+esc(g.src)+'</div>'+chips(g.grades,g.ns)+(g.warn?'<div class="warn">'+esc(g.warn)+'</div>':'');
+    const tg=$('#topg');if(tg) tg.innerHTML=topTag(g.grades);
   }catch(e){if(curItem&&curItem.id===id) box.innerHTML='<div class="sub">'+esc(e.message)+'</div>'}
 }
-/* CardVolume (free, no key) for sports */
 async function cv(q){
   const r=await fetch('https://cardvolume.com/mcp',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'get_card',arguments:{query:q}}})});
   if(!r.ok) throw new Error('CardVolume returned an error ('+r.status+').');
@@ -286,7 +301,7 @@ function showPoke(i){
   curItem=itemPoke(c);const cm=c.cardmarket&&c.cardmarket.prices&&c.cardmarket.prices.trendPrice;
   $('#out').innerHTML=topBar()+`<section class="res"><div class="hero"><img src="${esc(c.images.small)}" alt="${esc(c.name)}"><div><h2>${esc(c.name)}</h2>
    <div class="sub">${esc(c.set.name)} · #${esc(c.number)}/${esc(c.set.printedTotal)}${c.rarity?' · '+esc(c.rarity):''}</div>
-   ${keys.length?`<div class="tag"><small>Raw (ungraded) · ${esc(pretty(keys[0]))}</small><b>${usd(mk(keys[0]))}</b></div>`:'<div class="sub">No raw price listed on TCGplayer.</div>'}</div></div>
+   <div class="tags">${keys.length?`<div class="tag"><small>Raw (ungraded) · ${esc(pretty(keys[0]))}</small><b>${usd(mk(keys[0]))}</b></div>`:'<div class="sub">No raw price listed on TCGplayer.</div>'}<span id="topg"></span></div></div></div>
    <h3>Graded prices</h3><div class="g"></div>
    ${keys.length?'<h3>Raw prices by print</h3>'+keys.map(k=>`<div class="pr"><span>${esc(pretty(k))}${tp[k].low!=null?' · low '+usd(tp[k].low):''}${tp[k].high!=null?' · high '+usd(tp[k].high):''}</span><b>${usd(mk(k))}</b></div>`).join(''):''}
    ${cm!=null?`<div class="pr"><span>Cardmarket trend</span><b>€${Number(cm).toFixed(2)}</b></div>`:''}
@@ -298,7 +313,7 @@ function showSports(list,text){
   cands=list;
   let h=topBar();
   h+=list.length?list.map((p,i)=>`<section class="res"><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.sub)}${p.sub?' · ':''}Source: ${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.src)}</a>`:esc(p.src)}</div>
-    ${p.raw!=null?`<div class="tag"><small>Raw (ungraded)</small><b>${usd(p.raw)}</b></div>`:''}<h3>Graded prices</h3>${chips(p.grades)}
+    <div class="tags">${p.raw!=null?`<div class="tag"><small>Raw (ungraded)</small><b>${usd(p.raw)}</b></div>`:''}${topTag(p.grades)}</div><h3>Graded prices</h3>${chips(p.grades)}
     ${p.text&&!Object.keys(p.grades).length&&p.raw==null?`<details open><summary>What CardVolume returned</summary><p class="sub" style="white-space:pre-wrap">${esc(p.text)}</p></details>`:''}
     <h3>Sold on eBay</h3>${links(p.q)}${i===0&&saved?'':`<div class="acts"><button class="pri" data-act="addsp" data-i="${i}">Add to collection</button></div>`}</section>`).join(''):
    `<section class="res"><div class="name">${esc(text)}</div><div class="sub">No price data found. Check recent sales instead.</div><h3>Sold on eBay</h3>${links(text)}</section>`;
@@ -367,7 +382,6 @@ function showTab(t){
   if(t==='col'){camWanted=!!stream;stopCam();renderCol()}
   else if(camWanted){camWanted=false;startCam()}
 }
-
 document.addEventListener('click',e=>{
   const tb=e.target.closest('nav button');if(tb){showTab(tb.dataset.tab);return}
   const b=e.target.closest('[data-act]');if(!b) return;
@@ -396,13 +410,13 @@ document.addEventListener('change',e=>{
   const x=col.find(i=>i.id===s.closest('.it').dataset.id);x.grade=s.value;x.custom=null;save();renderCol();
 });
 
-/* ---------- camera + live scanning ---------- */
+/* ---------- camera ---------- */
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load the scanner. Check your internet connection.'));document.head.appendChild(s)});
 async function initOCR(){
   if(W) return;
   if(!window.Tesseract) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js');
-  W=await Tesseract.createWorker('eng');
-  N=await Tesseract.createWorker('eng');
+  W=await Tesseract.createWorker('eng');N=await Tesseract.createWorker('eng');
+  await W.setParameters({tessedit_pageseg_mode:'6'});
   await N.setParameters({tessedit_pageseg_mode:'7',tessedit_char_whitelist:'0123456789/'});
 }
 async function tuneCam(){
@@ -410,31 +424,88 @@ async function tuneCam(){
   ['focusMode','exposureMode','whiteBalanceMode'].forEach(k=>{if(caps[k]&&caps[k].includes('continuous')) adv[k]='continuous'});
   if(Object.keys(adv).length){try{await tr.applyConstraints({advanced:[adv]})}catch(e){}}
   $('#torch').hidden=!caps.torch;
+  if(caps.zoom&&caps.zoom.max>=2){zoomMax=Math.min(2,caps.zoom.max);$('#zoom').hidden=false}
 }
 $('#torch').onclick=async()=>{
   const tr=stream&&stream.getVideoTracks()[0];if(!tr) return;torchOn=!torchOn;
   try{await tr.applyConstraints({advanced:[{torch:torchOn}]})}catch(e){torchOn=false}
   $('#torch').textContent=torchOn?'Light on':'Light';
 };
+$('#zoom').onclick=async()=>{
+  const tr=stream&&stream.getVideoTracks()[0];if(!tr) return;zoomOn=!zoomOn;
+  try{await tr.applyConstraints({advanced:[{zoom:zoomOn?zoomMax:1}]})}catch(e){zoomOn=false}
+  $('#zoom').textContent=zoomOn?'2×':'1×';
+};
+$('#stopb').onclick=()=>stopCam();
 function stopCam(){
   run=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  vid.srcObject=null;torchOn=false;$('#torch').hidden=true;$('#torch').textContent='Light';
-  $('#frame').classList.remove('live');$('#start').hidden=false;setChip('Camera is off','');
+  vid.srcObject=null;torchOn=zoomOn=false;box=null;steady=false;
+  ['#torch','#zoom','#stopb'].forEach(s=>$(s).hidden=true);$('#torch').textContent='Light';$('#zoom').textContent='1×';
+  $('#frame').classList.remove('live','found');$('#start').hidden=false;setChip('Camera is off','');setMeter(0);drawOv();
 }
 async function startCam(){
-  stopCam();$('#out').innerHTML='';status('');scanned=false;saved=false;curItem=null;lastId=lastG='';skips=0;
+  stopCam();$('#out').innerHTML='';status('');scanned=false;saved=false;curItem=null;
+  lastG='';votes={};skips=noCard=unsteady=steadyN=cycN=0;locking=false;prog=0;
   $('#cam').hidden=false;$('#start').hidden=true;setChip('Starting camera...','');
   try{
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
-    vid.srcObject=stream;await vid.play();await tuneCam();
+    vid.srcObject=stream;await vid.play();await tuneCam();$('#stopb').hidden=false;
     setChip('Loading scanner...','');await initOCR();
-    $('#frame').classList.add('live');run=true;loop();
+    $('#frame').classList.add('live');run=true;detTick();loop();
   }catch(e){
     stopCam();
     status(e.name==='NotAllowedError'?'Camera access is blocked. Allow it in your browser settings, or upload a photo.':e.message.includes('scanner')?e.message:'Could not start the camera. Open this page over https, or upload a photo.');
   }
 }
 $('#start').onclick=startCam;
+
+/* ---------- card detection (finds the card in the whole camera view) ---------- */
+const sm=document.createElement('canvas'),smx=sm.getContext('2d',{willReadFrequently:true});
+function findCard(){
+  const vw=vid.videoWidth,vh=vid.videoHeight;if(!vw) return null;
+  const w=120,h=Math.round(w*vh/vw);sm.width=w;sm.height=h;smx.drawImage(vid,0,0,w,h);
+  const d=smx.getImageData(0,0,w,h).data,g=new Float32Array(w*h);
+  for(let i=0;i<g.length;i++) g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+  const cs=new Float32Array(w),rs=new Float32Array(h);let tot=0;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const e=Math.abs(g[y*w+x+1]-g[y*w+x-1])+Math.abs(g[(y+1)*w+x]-g[(y-1)*w+x]);
+    if(e>45){cs[x]++;rs[y]++;tot++}
+  }
+  if(tot<w*h*.04) return null;
+  const ext=(a,n)=>{const t=Math.max(...a)*.2;let i0=0,i1=n-1;while(i0<n&&a[i0]<t)i0++;while(i1>0&&a[i1]<t)i1--;return[i0,i1]};
+  const[x0,x1]=ext(cs,w),[y0,y1]=ext(rs,h),bw=x1-x0,bh=y1-y0;
+  if(bw<w*.25||bh<h*.25) return null;
+  const r=bw/bh;if(r<.6||r>.85) return null;
+  const k=vw/w,px=bw*.02,py=bh*.02,X=Math.max(0,(x0-px)*k),Y=Math.max(0,(y0-py)*k);
+  return{x:X,y:Y,w:Math.min(vw-X,(bw+2*px)*k),h:Math.min(vh-Y,(bh+2*py)*k)};
+}
+function detTick(){
+  if(!stream) return;
+  const b=findCard();
+  if(b){
+    if(box){
+      const dx=Math.abs((b.x+b.w/2)-(box.x+box.w/2))/b.w,dw=Math.abs(b.w-box.w)/b.w;
+      steadyN=(dx<.04&&dw<.06)?steadyN+1:0;
+      box={x:box.x+(b.x-box.x)*.5,y:box.y+(b.y-box.y)*.5,w:box.w+(b.w-box.w)*.5,h:box.h+(b.h-box.h)*.5};
+    }else{box=b;steadyN=0}
+  }else{box=null;steadyN=0}
+  steady=steadyN>=3;$('#frame').classList.toggle('found',!!box);drawOv();
+  setTimeout(detTick,100);
+}
+function drawOv(){
+  const c=$('#cam').getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  if(!c.width) return;
+  if(ov.width!==Math.round(c.width*dpr)){ov.width=Math.round(c.width*dpr);ov.height=Math.round(c.height*dpr)}
+  const x=ov.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,c.width,c.height);
+  if(!stream||!box||!vid.videoWidth) return;
+  const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(c.width/vw,c.height/vh),ox=(vw*s-c.width)/2,oy=(vh*s-c.height)/2;
+  const ac=getComputedStyle(document.body).getPropertyValue('--ac').trim()||'#ffd23f',col=(locking||steady)?'#46e08a':ac;
+  x.strokeStyle=col;x.lineWidth=3;x.shadowColor=col;x.shadowBlur=12;x.beginPath();
+  if(x.roundRect) x.roundRect(box.x*s-ox,box.y*s-oy,box.w*s,box.h*s,12);else x.rect(box.x*s-ox,box.y*s-oy,box.w*s,box.h*s);
+  x.stroke();
+}
+
+/* ---------- reading ---------- */
 function guideRect(){
   const c=$('#cam').getBoundingClientRect(),f=$('#frame').getBoundingClientRect();
   const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(c.width/vw,c.height/vh);
@@ -444,61 +515,90 @@ function guideRect(){
 function region(src,r,y0,y1,outW){
   const sh=r.h*(y1-y0),k=outW/r.w,c=document.createElement('canvas');
   c.width=outW;c.height=Math.max(8,Math.round(sh*k));
-  const x=c.getContext('2d',{willReadFrequently:true});
-  x.drawImage(src,r.x,r.y+r.h*y0,r.w,sh,0,0,c.width,c.height);
-  const d=x.getImageData(0,0,c.width,c.height),p=d.data;
-  for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(.299*p[i]+.587*p[i+1]+.114*p[i+2]-128)*1.6+128));p[i]=p[i+1]=p[i+2]=g}
-  x.putImageData(d,0,0);return c;
+  c.getContext('2d',{willReadFrequently:true}).drawImage(src,r.x,r.y+r.h*y0,r.w,sh,0,0,c.width,c.height);
+  return c;
 }
 function blurry(c){
   const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let s=0,n=0;
-  for(let i=4;i<d.length;i+=16){s+=Math.abs(d[i]-d[i-4]);n++}
-  return s/n<6;
+  for(let i=5;i<d.length;i+=16){s+=Math.abs(d[i]-d[i-4]);n++}
+  return s/n<4;
+}
+function stretch(c){
+  const x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),p=im.data;
+  for(let i=0;i<p.length;i+=4){const g=Math.max(0,Math.min(255,(.299*p[i]+.587*p[i+1]+.114*p[i+2]-128)*1.6+128));p[i]=p[i+1]=p[i+2]=g}
+  x.putImageData(im,0,0);return c;
+}
+function binarize(c){
+  const x=c.getContext('2d'),w=c.width,h=c.height,im=x.getImageData(0,0,w,h),p=im.data,hist=new Uint32Array(256),n=w*h;
+  for(let i=0;i<p.length;i+=4){const g=Math.round(.299*p[i]+.587*p[i+1]+.114*p[i+2]);p[i]=g;hist[g]++}
+  let sum=0;for(let t=0;t<256;t++) sum+=t*hist[t];
+  let sB=0,wB=0,max=0,th=128;
+  for(let t=0;t<256;t++){
+    wB+=hist[t];if(!wB) continue;const wF=n-wB;if(!wF) break;
+    sB+=t*hist[t];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>max){max=v;th=t}
+  }
+  let white=0;for(let i=0;i<p.length;i+=4){if(p[i]>th) white++}
+  const inv=white<n/2;
+  for(let i=0;i<p.length;i+=4){let v=p[i]>th?255:0;if(inv) v=255-v;p[i]=p[i+1]=p[i+2]=v}
+  x.putImageData(im,0,0);return c;
 }
 const overlap=(a,b)=>{const x=a.toLowerCase().split(/\s+/),y=new Set(b.toLowerCase().split(/\s+/));return x.filter(w=>y.has(w)).length/Math.max(x.length,y.size,1)};
 function lock(list,text){
-  stopCam();$('#cam').hidden=true;scanned=true;saved=false;
+  if(locking) return;locking=true;run=false;setChip('Matched ✓','ok');setMeter(1);
   if(navigator.vibrate) navigator.vibrate(60);
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(list){cands=list;status('');saved=true;showPoke(0);addItem(curItem,true)}
-  else{$('#q').value=text;searchSports(text)}
+  setTimeout(()=>{
+    stopCam();$('#cam').hidden=true;scanned=true;saved=false;window.scrollTo({top:0,behavior:'smooth'});
+    if(list){cands=list;status('');saved=true;showPoke(0);addItem(curItem,true)}
+    else{$('#q').value=text;searchSports(text)}
+    locking=false;
+  },550);
 }
 async function cycle(src,rect,force){
   if(mode==='pokemon'){
-    await W.setParameters({tessedit_pageseg_mode:'7'});
-    const nc=region(src,rect,.02,.14,720);
+    const nc=region(src,rect,.02,.16,800);
     if(!force&&blurry(nc)&&++skips<4){setChip('Hold steady...','read');return false}
     skips=0;
-    const a=(await W.recognize(nc)).data.text;
-    const b=(await N.recognize(region(src,rect,.89,1,720))).data.text;
+    const a=(await W.recognize(binarize(nc))).data.text;
+    const b=(await N.recognize(binarize(region(src,rect,.88,1,800)))).data.text;
     if(!run&&!force) return false;
     const[num,total]=parseNum(b),s=await matchPokemon(a,num,total);
-    if(!s||!s.length||(!run&&!force)) return false;
-    const[sc,c]=s[0],ok=sc>=1.5||(sc>=1&&lastId===c.id)||force;
-    lastId=c.id;
-    if(ok){lock(s.slice(0,8).map(x=>x[1]));return true}
+    if(!s||!s.length||(!run&&!force)){setMeter(prog*=.6);return false}
+    const[sc,c]=s[0];votes[c.id]=(votes[c.id]||0)+Math.min(sc,1.5);
+    setMeter(prog=Math.max(sc/1.5,votes[c.id]/2)*.95);
+    if(sc>=1.5||votes[c.id]>=2||force){lock(s.slice(0,8).map(x=>x[1]));return true}
     return false;
   }
-  await W.setParameters({tessedit_pageseg_mode:'6'});
   const fc=region(src,rect,0,1,900);
   if(!force&&blurry(fc)&&++skips<4){setChip('Hold steady...','read');return false}
   skips=0;
-  const t=(await W.recognize(fc)).data.text;
+  const t=(await W.recognize(stretch(fc))).data.text;
   if(!run&&!force) return false;
   const yr=(t.match(/\b(19|20)\d{2}\b/)||[''])[0];
   const ls=t.split('\n').map(l=>l.replace(/[^A-Za-z0-9' -]/g,' ').replace(/\s+/g,' ').trim()).filter(l=>(l.match(/[A-Za-z]/g)||[]).length>=6);
   const g=(yr+' '+ls.slice(0,2).join(' ')).trim();
-  if(g.length<8) return false;
-  const same=lastG&&overlap(g,lastG)>=.7;lastG=g;
+  if(g.length<8){setMeter(prog*=.6);return false}
+  const same=lastG&&overlap(g,lastG)>=.7;lastG=g;setMeter(prog=same?.9:.45);
   if(same||force){lock(null,g);return true}
   return false;
 }
 async function loop(){
   if(looping) return;looping=true;
   while(run){
-    try{setChip('Reading...','read');await cycle(vid,guideRect(),false);if(run) setChip('Looking for a card...','read')}
-    catch(e){console.error(e);if(run) setChip('Retrying...','')}
-    await new Promise(r=>setTimeout(r,200));
+    try{
+      if(box){
+        noCard=0;
+        if(!steady&&unsteady<6){unsteady++;setChip('Hold steady...','read');await sleep(150);continue}
+        unsteady=0;
+      }else{
+        unsteady=0;
+        if(noCard<4){noCard++;setChip('Show a card to the camera','');await sleep(250);continue}
+      }
+      setChip(box?'Card found · reading...':'Reading...','read');
+      const rect=(box&&cycN++%2===0)?{...box}:guideRect();
+      await cycle(vid,rect,false);
+      if(run) setChip(box?'Card found · matching...':'Looking for a card...','read');
+    }catch(e){console.error(e);if(run) setChip('Retrying...','')}
+    await sleep(200);
   }
   looping=false;
 }
